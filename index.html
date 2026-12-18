@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pt-BR" data-curve="out" data-heading-reveal="words">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caneca ElevatioVendas — brinde personalizado de 350 ml</title>
+  <meta name="description" content="Caneca de cerâmica personalizada com o logo da ElevatioVendas. O brinde que fica na mesa do seu time e dos seus clientes.">
+  <meta name="theme-color" content="#04070f">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/outfit-latin-wght-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/literata-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript>
+    <style>
+      .loader, .cursor { display: none !important; }
+      body.is-loading { overflow: auto !important; }
+      .stage__fallback[hidden] { display: grid !important; }
+    </style>
+  </noscript>
+</head>
+<body class="is-loading">
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Preloader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <img class="loader__mark" src="assets/logo.svg" alt="" width="44" height="44">
+    <p class="loader__count"><span id="loader-num">0</span><span class="loader__pct">%</span></p>
+  </div>
+
+  <!-- Custom cursor (fine pointers only) -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+    <div class="cursor__label" id="cursor-label"></div>
+  </div>
+
+  <!-- Fixed 3D stage -->
+  <div class="stage" id="stage">
+    <canvas id="mug-canvas" aria-label="Caneca ElevatioVendas em 3D, gira conforme você rola a página" role="img"></canvas>
+    <div class="stage__fallback" id="stage-fallback" hidden>
+      <!-- Poster for no-script / no-WebGL -->
+      <svg viewBox="0 0 360 360" width="360" height="360" aria-hidden="true">
+        <defs>
+          <linearGradient id="mugBody" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#63BCFE"/>
+            <stop offset=".55" stop-color="#1547D3"/>
+            <stop offset="1" stop-color="#0010C2"/>
+          </linearGradient>
+          <radialGradient id="mugPool" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#16234d"/>
+            <stop offset="1" stop-color="#04070f" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="180" cy="300" rx="150" ry="34" fill="url(#mugPool)"/>
+        <path d="M255 150 c46 -6 62 26 56 62 c-6 36 -34 54 -70 52" fill="none" stroke="url(#mugBody)" stroke-width="26" stroke-linecap="round"/>
+        <path d="M96 108 h150 l-14 168 c-2 18 -16 30 -34 30 h-56 c-18 0 -32 -12 -34 -30 z" fill="url(#mugBody)"/>
+        <ellipse cx="171" cy="108" rx="75" ry="17" fill="#0a1330"/>
+        <ellipse cx="171" cy="108" rx="63" ry="11" fill="#04070f" opacity=".65"/>
+        <g fill="#EAF1FF" opacity=".92">
+          <rect x="128" y="150" width="86" height="13" rx="2" transform="rotate(-16 128 150)"/>
+          <rect x="132" y="182" width="74" height="13" rx="2" transform="rotate(-16 132 182)"/>
+          <rect x="126" y="216" width="90" height="13" rx="2"/>
+        </g>
+        <ellipse cx="171" cy="308" rx="92" ry="14" fill="#000" opacity=".45"/>
+      </svg>
+    </div>
+  </div>
+
+  <header class="site-head" id="site-head">
+    <a class="site-head__brand" href="#topo" aria-label="ElevatioVendas — início">
+      <img src="assets/logo.svg" alt="" width="30" height="30">
+      <span>ElevatioVendas</span>
+    </a>
+    <nav class="site-head__nav" aria-label="Principal">
+      <a class="m-line" href="#manifesto">Manifesto</a>
+      <a class="m-line" href="#acabamento">Acabamento</a>
+      <a class="m-line" href="#detalhes">Detalhes</a>
+      <a class="ts-button ts-button--ghost" href="#pedido"><span class="m-roll"><span class="m-roll__in">Pedir uma caneca</span><span class="m-roll__copy" aria-hidden="true">Pedir uma caneca</span></span></a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- 1 · Abertura -->
+    <section class="hero" id="topo" data-enter="rise">
+      <div class="hero__inner">
+        <div class="hero__title-block">
+          <h1 class="hero__title">Caneca</h1>
+          <p class="hero__sub">Brinde personalizado · ElevatioVendas</p>
+        </div>
+
+        <div class="hero__statement">
+          <p class="hero__lead">Cerâmica, 350&nbsp;ml, com o logo da ElevatioVendas impresso. O brinde que fica na mesa depois da reunião.</p>
+          <div class="hero__action">
+            <a class="ts-button ts-button--solid m-roll" href="#pedido">
+              <span class="m-roll__in">Pedir uma caneca</span>
+              <span class="m-roll__copy" aria-hidden="true">Pedir uma caneca</span>
+            </a>
+            <a class="m-line hero__details-link" href="#detalhes">Ver detalhes</a>
+          </div>
+        </div>
+
+        <div class="hero__card">
+          <p class="hero__card-label">Brinde ElevatioVendas</p>
+          <hr class="hero__card-rule">
+          <p class="hero__card-text">Caneca personalizada com o logo impresso na cerâmica.</p>
+        </div>
+
+        <p class="hero__scroll" id="hero-scroll">
+          <span>Role para girar a caneca</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </p>
+      </div>
+    </section>
+
+    <!-- 2 · Manifesto -->
+    <section class="manifesto" id="manifesto" aria-label="Manifesto">
+      <h2 class="sr-only">Por que fica</h2>
+      <p class="manifesto__text" data-scroll-words>Um aperto de mão encerra a reunião. A caneca fica. Com o logo da ElevatioVendas de frente para quem senta à mesa, ela volta toda manhã no café, na pausa e na conversa que continua.</p>
+    </section>
+
+    <!-- 3 · A virada: a caneca girando com a rolagem -->
+    <section class="turn" id="girar" data-signature data-own aria-label="A caneca de perto">
+      <div class="turn__stage">
+        <h2 class="sr-only">Por todos os lados</h2>
+
+        <div class="beat" data-beat="0" data-side="left">
+          <div class="beat__body">
+            <h3 class="beat__title">O logo de frente.</h3>
+            <p class="beat__text">Impresso em uma cor, direto na cerâmica.</p>
+          </div>
+        </div>
+
+        <div class="beat" data-beat="1" data-side="right">
+          <div class="beat__body">
+            <h3 class="beat__title">350&nbsp;ml de café.</h3>
+            <p class="beat__text">Do café da manhã ao café da tarde.</p>
+          </div>
+        </div>
+
+        <div class="beat" data-beat="2" data-side="left">
+          <div class="beat__body">
+            <h3 class="beat__title">A asa inteira.</h3>
+            <p class="beat__text">Cabe a mão toda quando a caneca chega.</p>
+          </div>
+        </div>
+
+        <div class="turn__meter" aria-hidden="true"><span id="turn-meter-bar"></span></div>
+      </div>
+    </section>
+
+    <!-- 4 · Acabamento (interativo) -->
+    <section class="finish" id="acabamento">
+      <div class="finish__panel">
+        <h2 class="sec-title" data-reveal="heading">Escolha o acabamento</h2>
+        <p class="finish__lede">Três acabamentos para a cerâmica.</p>
+
+        <div class="finish__options" data-reveal="stagger" role="group" aria-label="Acabamento da caneca">
+          <button class="finish__option is-active" type="button" data-finish="azul" aria-pressed="true">
+            <span class="finish__swatch" style="--sw:#1E5BE8" aria-hidden="true"></span>
+            <span>Azul Elevatio</span>
+          </button>
+          <button class="finish__option" type="button" data-finish="branco" aria-pressed="false">
+            <span class="finish__swatch" style="--sw:#EDEFF4" aria-hidden="true"></span>
+            <span>Branco</span>
+          </button>
+          <button class="finish__option" type="button" data-finish="grafite" aria-pressed="false">
+            <span class="finish__swatch" style="--sw:#2B303C" aria-hidden="true"></span>
+            <span>Grafite</span>
+          </button>
+        </div>
+
+        <p class="finish__note" id="finish-note">Azul Elevatio — a cor da marca, com o logo em branco.</p>
+      </div>
+    </section>
+
+    <!-- 5 · Faixa -->
+    <div class="marquee" data-scroll="marquee" aria-hidden="true">
+      <div class="marquee__track" data-marquee-track>
+        <span class="marquee__item">Caneca personalizada <img src="assets/logo.svg" alt=""></span>
+        <span class="marquee__item">350 ml de cerâmica <img src="assets/logo.svg" alt=""></span>
+        <span class="marquee__item">Logo ElevatioVendas impresso <img src="assets/logo.svg" alt=""></span>
+        <span class="marquee__item">Brinde para cliente e time <img src="assets/logo.svg" alt=""></span>
+        <span class="marquee__item">Caneca personalizada <img src="assets/logo.svg" alt=""></span>
+        <span class="marquee__item">350 ml de cerâmica <img src="assets/logo.svg" alt=""></span>
+        <span class="marquee__item">Logo ElevatioVendas impresso <img src="assets/logo.svg" alt=""></span>
+        <span class="marquee__item">Brinde para cliente e time <img src="assets/logo.svg" alt=""></span>
+      </div>
+    </div>
+
+    <!-- 6 · Detalhes -->
+    <section class="details" id="detalhes">
+      <div class="details__grid">
+        <div class="details__intro">
+          <h2 class="sec-title" data-reveal="heading">Detalhes da caneca</h2>
+          <p class="details__note" data-reveal="up">Quantidade e prazo são combinados no pedido.</p>
+        </div>
+        <dl class="details__list" data-reveal="stagger">
+          <div class="details__row"><dt>Capacidade</dt><dd data-assumed>350 ml</dd></div>
+          <div class="details__row"><dt>Material</dt><dd data-assumed>cerâmica</dd></div>
+          <div class="details__row"><dt>Impressão</dt><dd data-assumed>logo ElevatioVendas em uma cor</dd></div>
+          <div class="details__row"><dt>Acabamento</dt><dd data-assumed>azul, branco ou grafite</dd></div>
+          <div class="details__row"><dt>Altura</dt><dd data-assumed>9,5 cm</dd></div>
+          <div class="details__row"><dt>Micro-ondas e lava-louças</dt><dd data-assumed>sim</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 7 · Pedido -->
+    <section class="order" id="pedido">
+      <div class="order__inner">
+        <h2 class="order__title" data-reveal="heading">Leve a ElevatioVendas para a mesa.</h2>
+        <p class="order__text" data-reveal="up">Fale com a gente e monte o pedido do seu time ou dos seus clientes.</p>
+        <form class="order__form" action="mailto:pedido@elevatiovendas.example" method="post" enctype="text/plain"
+              data-needs="endereço real de pedido (e-mail ou WhatsApp)">
+          <label class="order__field"><span>Nome</span>
+            <input type="text" name="nome" autocomplete="name" required>
+          </label>
+          <label class="order__field"><span>E-mail</span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label class="order__field"><span>Quantidade</span>
+            <input type="number" name="quantidade" min="1" inputmode="numeric" required>
+          </label>
+          <button class="ts-button ts-button--solid ts-button--big m-roll" type="submit">
+            <span class="m-roll__in">Pedir a caneca por e-mail</span>
+            <span class="m-roll__copy" aria-hidden="true">Pedir a caneca por e-mail</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot__row">
+      <a class="site-foot__brand" href="#topo">
+        <img src="assets/logo.svg" alt="" width="26" height="26">
+        <span>ElevatioVendas</span>
+      </a>
+      <nav class="site-foot__nav" aria-label="Rodapé">
+        <a class="m-line" href="#manifesto">Manifesto</a>
+        <a class="m-line" href="#detalhes">Detalhes</a>
+        <a class="m-line" href="#pedido">Pedido</a>
+      </nav>
+    </div>
+    <p class="site-foot__legal">© 2026 ElevatioVendas · Caneca personalizada de brinde</p>
+  </footer>
+
+  <script>
+    // Motion and pointer furniture arm themselves only when scripted.
+    document.documentElement.classList.add('js');
+    // Watchdog: if the module never boots, free the page and show the poster.
+    setTimeout(function () {
+      var root = document.documentElement;
+      if (document.getElementById('loader') && !root.classList.contains('m-live')) {
+        var l = document.getElementById('loader');
+        if (l) l.remove();
+        document.body.classList.remove('is-loading');
+        var fb = document.getElementById('stage-fallback');
+        if (fb) fb.hidden = false;
+        var c = document.getElementById('mug-canvas');
+        if (c) c.style.display = 'none';
+      }
+    }, 7000);
+  </script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

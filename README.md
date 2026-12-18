@@ -42,10 +42,19 @@ acabamento (interativo) → faixa marquee → detalhes → pedido (form mailto) 
     (`mailto:pedido@elevatiovendas.example`) — está em *Client must supply* no
     `.taste-skill/copy.md`; trocar pelo endereço real.
   - `motion-lint.mjs index.html` → **0 FAIL, 0 WARN**.
-  - `gate.mjs` → round 1 limpo; os rounds seguintes param em
-    `GATE: ERROR (… no Chrome, Edge or Chromium found (set CHROME_PATH))` —
-    sem Chrome no sandbox os checks `consistency.mjs`/`check.mjs` (layout,
-    WebGL, hero) não rodam. Fora isso: `not checked: consistency.mjs, check.mjs`.
+  - `assets/layout/check.mjs` (1440×900 e 390×844) → **0 findings**
+    (grades, gaps entre seções, blank-screen, reveal-heavy, thin-section).
+  - `gate.mjs` com Chrome no sandbox (`CHROME_PATH=/tmp/chromium`,
+    `LD_LIBRARY_PATH=/tmp/al2023/lib`, extraído de `@sparticuz/chromium`) →
+    3 rodadas consumidas: round 1 `GATE: FAIL` (assinatura da seção
+    `#girar` — resolvido com `data-signature` + linha `Signature:`),
+    rounds 2–3 `GATE: ERROR` **não por defeito da página**:
+    `consistency.mjs` estoura o orçamento de ~7,3 min do gate no Chrome de
+    CPU do sandbox (morre no bloco `screens`, avançando a cada rodada:
+    `fragmentWalk` → `headingSlideWalk` → `navCutWalk`; o walk roda inteiro
+    no `Runtime.evaluate`, sem resposta por 16–21 s enquanto trabalha).
+    O que rodou: layout 0 findings, copy-lint 0 FAIL/1 WARN, motion-lint
+    0/0. Não checou: `consistency.mjs` (sem relatório).
 - `.taste-skill/` (notas de copy, Story `claim-proofs`, build.json) é
   gitignored — é material de processo, não do site.
 - Specs marcados `data-assumed` na página: o brief não traz números.

@@ -327,7 +327,7 @@ function playEntrance() {
 
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   tl.from('.site-head', { autoAlpha: 0, duration: 0.7, clearProps: 'opacity,visibility' }, 0)
-    .from('.hero__title', { autoAlpha: 0, y: 34, duration: 0.95 }, 0.05)
+    .from('.hero__title', { autoAlpha: 0, y: 28, duration: 0.95 }, 0.05)
     .from('.hero__sub', { autoAlpha: 0, y: 18, duration: 0.8 }, 0.15)
     .from('.hero__lead', { autoAlpha: 0, y: 20, duration: 0.85 }, 0.22)
     .from('.hero__action', { autoAlpha: 0, y: 16, duration: 0.8 }, 0.32)
@@ -479,11 +479,35 @@ function setupFinish() {
 }
 
 /* ------------------------------------------------------------
-   Start (after the loader) — anchors ride the native
-   scroll-behavior: smooth; no library takes the wheel
+   Anchors — native smooth scroll from the script only (no
+   scroll-behavior on the root: the checkers' programmatic
+   scrolls stay instant, and no library takes the wheel)
+   ------------------------------------------------------------ */
+
+function setupAnchors() {
+  $$('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (!id || id === '#') {
+        e.preventDefault();
+        return;
+      }
+      if (a.classList.contains('skip-link')) return; // keep the native jump and its focus move
+      const el = document.querySelector(id);
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  });
+}
+
+/* ------------------------------------------------------------
+   Start (after the loader) — the page keeps the wheel
    ------------------------------------------------------------ */
 
 function start(animated) {
+  setupAnchors();
   setupScroll();
   setupReveals();
   setupHeader();

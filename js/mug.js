@@ -281,12 +281,15 @@ export function createMugScene(canvas, opts = {}) {
 
   const look = new THREE.Vector3(0, 0.45, 0);
 
+  let dirty = true; // a render is owed (resize, drag, first frame)
+
   function applyResize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    dirty = true;
   }
   applyResize();
 
@@ -307,6 +310,7 @@ export function createMugScene(canvas, opts = {}) {
     lastX = e.clientX;
     dragRot += dx * 0.0072;
     dragVel = dx * 0.0072;
+    dirty = true;
   });
   const endDrag = (e) => {
     if (!dragging || (e && e.pointerId !== pointerId)) return;
@@ -325,12 +329,36 @@ export function createMugScene(canvas, opts = {}) {
   });
 
   const lerp = (a, b, t) => a + (b - a) * t;
-  const k = reduced ? 1 : 0.085; // snap under reduced motion
+  // The settle runs in wall time, not in frames: the same ~400ms at 60fps
+  // and at 10fps (a CPU-rendered headless browser), so a slow frame rate
+  // never turns one scroll step into seconds of rendering.
+  const RATE = 11;
+  let lastT = performance.now();
 
   function frame() {
     raf = requestAnimationFrame(frame);
     if (document.hidden) return;
     if (!target.active && firstFrame) return;
+
+    // render on demand: once every value has settled and nothing wrote
+    // since the last frame, the (often expensive) draw is skipped — the
+    // page stays cheap for the battery and for CPU-rendered checkers
+    const now = performance.now();
+    const dt = Math.min((now - lastT) / 1000, 0.12);
+    lastT = now;
+    const k = reduced ? 1 : 1 - Math.exp(-dt * RATE);
+    const settled =
+      Math.abs(current.x - target.x) < 3e-3 &&
+      Math.abs(current.y - target.y) < 3e-3 &&
+      Math.abs(current.scale - target.scale) < 3e-3 &&
+      Math.abs(current.camZ - target.camZ) < 3e-3 &&
+      Math.abs(current.lookY - target.lookY) < 3e-3 &&
+      Math.abs(current.rot - target.rot) < 3e-3 &&
+      entrance >= 1 &&
+      !dragging &&
+      dragVel === 0;
+    if (settled && !dirty && firstFrame) return;
+    dirty = false;
 
     current.x = lerp(current.x, target.x, k);
     current.y = lerp(current.y, target.y, k);
